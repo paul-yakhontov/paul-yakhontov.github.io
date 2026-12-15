@@ -1,121 +1,72 @@
-import * as React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
-import Container from '@mui/material/Container';
-import Avatar from '@mui/material/Avatar';
-import Menu from '@mui/material/Menu';
-import Typography from '@mui/material/Typography';
+import React from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Page } from '@store/store';
-import NavLinkButton from './NavLinkButton';
-import NavMenuItemLink from './NavMenuItemLink';
-import * as styles from './NavBar.styles';
-import {
-  BRAND_NAME,
-  ROUTE_ROOT,
-  MENU_APPBAR_ID,
-  ARIA_CURRENT_PAGE,
-  NAV_ANCHOR_ORIGIN,
-  NAV_TRANSFORM_ORIGIN,
-  AVATAR_LINK,
-} from 'constants/appConstants';
+import { BRAND_NAME } from 'constants/appConstants';
 
-type Props = {
-  pages: Page[];
-};
-
-const NavBar: React.FC<Props> = ({ pages }) => {
-  const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-
-  const openNavMenu = (e: React.MouseEvent<HTMLElement>) => setAnchorElNav(e.currentTarget);
-  const closeNavMenu = () => setAnchorElNav(null);
-
+export function Arrow({ diagonal = false }) {
   return (
-    <AppBar position="static">
-      <Container maxWidth="md">
-        <Toolbar disableGutters>
-
-          <Typography
-            variant="h6"
-            component="a"
-            href={ROUTE_ROOT}
-            sx={styles.brandDesktop}
-          >
-            {BRAND_NAME}
-          </Typography>
-
-          <Box sx={styles.mobileMenuBox}>
-            <IconButton
-              size="large"
-              aria-label="open navigation menu"
-              aria-controls={MENU_APPBAR_ID}
-              aria-haspopup="true"
-              onClick={openNavMenu}
-              color="inherit"
-            >
-              <MenuIcon />
-            </IconButton>
-            <Menu
-              id={MENU_APPBAR_ID}
-              anchorEl={anchorElNav}
-              open={Boolean(anchorElNav)}
-              onClose={closeNavMenu}
-              anchorOrigin={NAV_ANCHOR_ORIGIN}
-              transformOrigin={NAV_TRANSFORM_ORIGIN}
-            >
-              {pages.map(p => (
-                <NavMenuItemLink
-                  key={p.routeName}
-                  to={p.routeName}
-                  label={p.routeName}
-                  isActive={pathname === `/${p.routeName}`}
-                  aria-current={pathname === `/${p.routeName}` ? ARIA_CURRENT_PAGE : undefined}
-                  onClick={() => {
-                    closeNavMenu();
-                    navigate(p.routeName);
-                  }}
-                />
-              ))}
-            </Menu>
-          </Box>
-
-          <Typography
-            variant="h6"
-            component="a"
-            href={ROUTE_ROOT}
-            sx={styles.brandMobile}
-          >
-            {BRAND_NAME}
-          </Typography>
-
-          <Box component="nav" aria-label="Primary" sx={styles.desktopNavBox}>
-            {pages.map(p => {
-              const isActive = pathname === `/${p.routeName}`;
-              return (
-                <NavLinkButton
-                  key={p.routeName}
-                  to={p.routeName}
-                  label={p.routeName}
-                  isActive={isActive}
-                  aria-current={isActive ? ARIA_CURRENT_PAGE : undefined}
-                  sx={{ my: 2, color: 'white', display: 'block' }}
-                />
-              );
-            })}
-          </Box>
-
-          <Box sx={styles.avatarBox}>
-            <Avatar alt={BRAND_NAME} src={AVATAR_LINK} />
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+      style={{ transform: diagonal ? 'rotate(-45deg)' : undefined }}
+    >
+      <path d="M3 12h17m-7-7 7 7-7 7" />
+    </svg>
   );
-};
+}
 
-export default NavBar;
+export function contacts(pages: Page[]) {
+  const links =
+    pages
+      .find((p) => p.routeName === 'resume')
+      ?.components?.find((c) => c.name === 'stack')?.components || [];
+  return {
+    email: links.find((c) => c.href?.startsWith('mailto:'))?.href,
+    linkedIn: links.find((c) => c.label === 'LinkedIn')?.href,
+  };
+}
+
+export default function NavBar({ pages }: { pages: Page[] }) {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  const { email } = contacts(pages);
+  return (
+    <header className="mast">
+      <Link className="signature" to="/about" aria-label={BRAND_NAME}>
+        <svg
+          viewBox="0 0 48 36"
+          width="46"
+          height="36"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            d="M1 34V2h13a11 11 0 0 1 0 22H9v10zm8-17h5a4 4 0 0 0 0-8H9z"
+          />
+          <path d="M20 2h9l5 11 5-11h9L38 21v13h-8V21z" />
+        </svg>
+        <span>{BRAND_NAME}</span>
+      </Link>
+      <nav aria-label="Primary">
+        {pages.map((p) => (
+          <NavLink key={p.routeName} to={'/' + p.routeName}>
+            {p.routeName}
+          </NavLink>
+        ))}
+      </nav>
+      {email && (
+        <a className="contact" href={email}>
+          Get in touch <Arrow diagonal />
+        </a>
+      )}
+    </header>
+  );
+}

@@ -1,71 +1,454 @@
 :root {
-  --color-primary:   #1976D2;
-  --color-text:      #212121;
-  --color-text-sec:  #424242;
-  --color-bg:        #FFFFFF;
-  --color-divider:   #E0E0E0;
+  --accent: #fa512d;
+  --ink: #191a18;
+  --line: #d6d5ce;
+  --paper: #f8f7f2;
 }
-
-*, *::before, *::after {
+* {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
-
-html, body, #root {
-  height: 100%;
-}
-
 body {
-  font-family: 'Roboto', sans-serif;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 "Helvetica Neue",
+    Arial,
+    sans-serif;
 }
-
+.App {
+  width: min(88%, 1216px);
+  margin: auto;
+}
 a {
-  color: var(--color-primary);
+  color: inherit;
   text-decoration: none;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+a:focus-visible {
+  outline: 2px solid #ae3014;
+  outline-offset: 5px;
 }
 a:hover {
-  color: #1565C0;
+  color: #bc3418;
 }
-
-hr {
-  border: none;
-  border-top: 1px solid var(--color-divider);
+.mast,
+.signature,
+.mast nav,
+.contact,
+.actions,
+.actions a,
+figcaption,
+.kicker,
+footer a {
+  display: flex;
+  align-items: center;
 }
-
-.App {
-  text-align: center;
+.mast {
+  border-bottom: 1px solid var(--line);
+  height: 94px;
+  gap: 4vw;
+  font-weight: 500;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.signature {
+  margin-right: auto;
+  gap: 12px;
+  letter-spacing: -0.7px;
+  font-size: 19px;
+  font-weight: 700;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-float infinite 3s ease-in-out;
+.signature svg {
+  color: var(--accent);
+  width: 38px;
+}
+.mast nav {
+  gap: 36px;
+  text-transform: capitalize;
+}
+.mast nav a {
+  position: relative;
+  padding: 10px 0;
+}
+.mast nav a.active:after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.contact,
+.actions a,
+footer a {
+  gap: 10px;
+  font-weight: 600;
+}
+.contact {
+  padding: 10px 17px;
+  border-radius: 32px;
+  border: 1px solid;
+}
+.contact:hover {
+  background: var(--ink);
+  color: white;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 58% 36%;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(48px, 5vw, 76px) 0;
+}
+.kicker,
+figcaption,
+.role {
+  font:
+    500 13px/1.5 "SFMono-Regular",
+    Menlo,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  gap: 12px;
+}
+.kicker:before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--accent);
+}
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.051em;
+  font-size: min(9.4vw, 130px);
+  line-height: 0.93;
+  margin: 28px 0 30px;
+}
+h1 span,
+h2 span {
+  color: var(--accent);
+}
+.intro p {
+  text-wrap: pretty;
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.5;
+  color: #50514b;
+  max-width: 24em;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.actions {
+  margin-top: 34px;
+  gap: 32px;
+}
+.primary {
+  border-radius: 50px;
+  background: var(--ink);
+  color: white;
+  padding: 16px 25px;
+}
+.primary:hover {
+  color: var(--ink);
+  background: var(--accent);
+}
+figure {
+  margin: 0;
+  position: relative;
+}
+.portrait {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #d7c8b7;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  transform: scale(1.48);
+  transform-origin: 50% 34%;
+  filter: saturate(0.76);
+}
+.seal {
+  width: 29%;
+  position: absolute;
+  bottom: 13%;
+  left: -14.5%;
+  transform: rotate(-18deg);
+  transition: transform 0.8s;
+}
+figure:hover .seal {
+  transform: rotate(12deg);
+}
+figcaption {
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+.split,
+.work,
+footer {
+  border-top: 1px solid var(--line);
+  padding: 64px 0;
+}
+.split {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 7%;
+}
+h2 {
+  font-size: clamp(42px, 5vw, 74px);
+  margin-top: 20px;
+}
+.App .MuiTypography-root {
+  font-family: inherit;
+  letter-spacing: -0.015em;
+}
+.App .MuiTypography-body1 {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #454641;
+}
+.App .MuiTypography-h6,
+.App .MuiTypography-subtitle1 {
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+.App .story article > *,
+.App .story article > .MuiTypography-root {
+  margin: 0 0 22px;
+}
+.App .story article > p:nth-child(4),
+.App .story article > p:nth-child(7) {
+  font:
+    italic 25px/1.4 Georgia,
+    serif;
+  border-color: var(--accent);
+}
+.App .story article > p:last-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+.App .work > .MuiTypography-h5 {
+  font-size: clamp(34px, 4vw, 58px);
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+}
+.App .work > p {
+  max-width: 800px;
+}
+.App .MuiDivider-root {
+  border-color: var(--line);
+}
+footer a {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.resume {
+  max-width: 900px;
+  margin: 60px auto;
+}
+.resume h1 {
+  text-transform: capitalize;
+  font-size: clamp(45px, 7vw, 98px);
+  margin-bottom: 20px;
+}
+.role {
+  font-size: 16px;
+}
+.App .cvPart > .componentStack {
+  flex-wrap: wrap;
+  margin: 0;
+}
+.App .resume .MuiChip-root {
+  background: var(--ink);
+  color: white;
+  flex: none;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px;
+  height: 42px;
+}
+.App .resume .MuiChip-root:hover {
+  background: #a93015;
+}
+.resume h2 {
+  font-size: clamp(29px, 3vw, 40px);
+  margin: 0 0 22px;
+  letter-spacing: -0.043em;
+  line-height: 1.12;
+}
+.cvPart,
+.job {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.App .cvPart > :last-child,
+.App .jobRow p:last-child {
+  margin-bottom: 0;
+}
+.jobRow {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 3%;
+}
+.period {
+  font:
+    13px/1.6 Menlo,
+    monospace;
+  color: #a33018;
+  padding-top: 4px;
+}
+.company {
+  margin: 4px 0 14px;
+  font-weight: 500;
+}
+.jobRow h3 {
+  font-size: 23px;
+  margin: 0;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 950px) {
+  .App {
+    width: 91%;
+  }
+  .mast {
+    height: 78px;
+  }
+  .hero {
+    grid-template-columns: 55% 39%;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .primary {
+    padding: 13px 17px;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+  .split {
+    grid-template-columns: 28% 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .jobRow {
+    display: block;
+  }
+  .period {
+    margin-bottom: 12px;
+  }
+  .App {
+    width: 89%;
+  }
+  .signature span {
+    display: none;
+  }
+  .mast {
+    font-size: 14px;
+    gap: 20px;
+    height: 70px;
+  }
+  .mast nav {
+    gap: 18px;
+  }
+  .contact {
+    padding: 7px 10px;
+    gap: 3px;
+  }
+  .contact svg {
+    width: 16px;
+  }
+  .hero,
+  .split {
+    display: block;
+    padding: 36px 0;
+  }
+  .intro h1 {
+    font-size: 17vw;
+    margin: 21px 0;
+  }
+  .actions {
+    margin-top: 24px;
+    gap: 24px;
+    font-size: 15px;
+  }
+  figure {
+    margin: 38px 0 0 6%;
+  }
+  .portrait {
+    aspect-ratio: 1.12;
+  }
+  .portrait img {
+    transform: scale(1.3);
+  }
+  .seal {
+    width: 26%;
+    left: -8%;
+    bottom: 16%;
+  }
+  .work,
+  footer {
+    padding: 36px 0;
+  }
+  .App .MuiTypography-body1 {
+    font-size: 16px;
+  }
+  .App .MuiTypography-h6,
+  .App .MuiTypography-subtitle1 {
+    font-size: 21px;
+  }
+  .resume {
+    margin: 38px auto;
+  }
+}
+@media (max-width: 370px) {
+  .mast,
+  .mast nav {
+    gap: 12px;
+  }
+  .contact svg {
+    display: none;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .primary {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal,
+  a {
+    transition: none;
+  }
+  figure:hover .seal {
+    transform: rotate(-18deg);
   }
 }
 
-@keyframes App-logo-float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(10px); }
-}
-
-.App-header {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-}
-
-.App-link {
-  color: var(--color-primary);
+@media (max-width: 500px) {
+  .App .cvPart .MuiChip-root:first-child {
+    flex-basis: 100%;
+  }
+  .App .cvPart .MuiChip-root {
+    flex: 1;
+  }
+  .resume h1 {
+    font-size: 11.5vw;
+  }
+  .mast .signature {
+    flex-shrink: 0;
+  }
 }
