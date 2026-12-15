@@ -134,7 +134,7 @@ function Seal() {
       </defs>
       <text fontSize="10" fontWeight="700" letterSpacing="1.65">
         <textPath href="#ring" textLength="281">
-          MOBILE ENGINEERING • AGENTIC AI •{' '}
+          SOFTWARE ENGINEERING • AGENTIC AI •{' '}
         </textPath>
       </text>
       {Array.from({ length: 8 }, (_, i) => (
@@ -155,15 +155,15 @@ function Hero({ photo }: { photo?: ComponentProps }) {
   return (
     <section className="hero">
       <div className="intro">
-        <div className="kicker">Mobile Team Lead at EPAM</div>
+        <div className="kicker">Engineering&nbsp;Lead. Software&nbsp;Engineer. AI&nbsp;Practitioner.</div>
         <h1>
           Pavlo
           <br />
           Yakhontov<span>.</span>
         </h1>
         <p>
-          I lead a team of 25 mobile developers. My work spans React Native,
-          iOS, Android and agentic AI.
+          Building software since 2017. Leading teams, designing systems, and
+          leveraging agentic AI to deliver across technology stacks.
         </p>
         <div className="actions">
           <Link className="primary" to="/resume">

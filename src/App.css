@@ -113,7 +113,11 @@ figcaption,
   letter-spacing: 0.065em;
   gap: 12px;
 }
+.intro .kicker {
+  text-wrap: balance;
+}
 .kicker:before {
+  flex-shrink: 0;
   content: "";
   width: 30px;
   height: 2px;

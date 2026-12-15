@@ -32,9 +32,9 @@ function App() {
   return (
     <>
       <Helmet>
-        <title>Pavlo Yakhontov — Senior Software Engineer</title>
-        <meta property="og:title"       content="Pavlo Yakhontov — Senior Software Engineer" />
-        <meta property="og:description" content="Building cross-platform apps with React & React Native. Check out CV." />
+        <title>Pavlo Yakhontov — Engineering Lead &amp; Senior Software Engineer</title>
+        <meta property="og:title"       content="Pavlo Yakhontov — Engineering Lead &amp; Senior Software Engineer" />
+        <meta property="og:description" content="Building web and mobile software since 2017. Leading engineering teams and using agentic AI to deliver across technology stacks." />
         <meta property="og:image"       content="https://paul-yakhontov.github.io/og-image.png" />
       </Helmet>
 
