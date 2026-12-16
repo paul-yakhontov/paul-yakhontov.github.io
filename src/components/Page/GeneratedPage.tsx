@@ -6,6 +6,7 @@ import { Arrow, contacts } from '../Nav/NavBar';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
+import DownloadCV from './DownloadCV';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import ListItem from '@mui/material/ListItem';
@@ -86,6 +87,7 @@ const GenerateComponents: React.FC<GenerateComponentsProps> = ({
           );
 
         case 'chip':
+          if (c.label === 'Download CV') return <DownloadCV key={i} />;
           return (
             <Chip
               key={i}
